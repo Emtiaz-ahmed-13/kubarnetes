@@ -1,0 +1,26 @@
+user:
+  name: emtiaz
+  age: 25
+
+user:
+  name: nafisa
+  age :24
+
+colors:
+  - red
+  - blue
+  - green
+
+users:
+  - emtiaz
+  - nafisa 
+
+user:
+  name: emtiaz
+  age: 25
+  address:
+    current: dhaka
+    residence: natore
+  group: devops
+
+{{user.address.residence}}
