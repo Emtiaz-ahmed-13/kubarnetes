@@ -1,0 +1,13 @@
+apiVersion: 
+kind: Service
+
+metadata:
+ name: frontend-service
+spec:
+ selector:
+  app: web
+  env: dev
+ pods:
+  - port: 80
+    targetPort: 80
+    
