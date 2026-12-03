@@ -1,0 +1,26 @@
+apiVersion: batch/v1
+kind: CronJob
+
+metadata:
+  name: long-cronjob
+
+spec:
+  schedule: "*/1 * * * *"
+  concurrencyPolicy: Forbid
+
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+
+          containers:
+            - name: worker
+              image: busybox:1.36
+              command:
+                - sh
+                - -c
+                - |
+                  echo "Long task started at $(date)"
+                  sleep 90
+                  echo "Long task finished at $(date)"
